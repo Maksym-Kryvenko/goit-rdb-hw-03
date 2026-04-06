@@ -1,0 +1,33 @@
+1. Напишіть SQL команду, за допомогою якої можна:
+    1.1. вибрати всі стовпчики (За допомогою wildcard “*”) з таблиці products;
+SELECT * FROM `goit_rdb_hw_03`.`products`;
+
+    1.2. вибрати тільки стовпчики name, phone з таблиці shippers,
+SELECT name, phone FROM `goit_rdb_hw_03`.`shippers`;
+
+
+
+2. Напишіть SQL команду, за допомогою якої можна знайти середнє, максимальне та мінімальне значення стовпчика price таблички products, та перевірте правильність її виконання в MySQL Workbench*.*
+SELECT AVG(price), MAX(price), MIN(price) FROM `goit_rdb_hw_03`.`products`;
+
+
+3. Напишіть SQL команду, за допомогою якої можна обрати унікальні значення колонок category_id та price таблиці products.
+Оберіть порядок виведення на екран за спаданням значення price та виберіть тільки 10 рядків. Перевірте правильність виконання команди в MySQL Workbench.
+SELECT DISTINCT category_id, price 
+FROM `goit_rdb_hw_03`.`products`
+ORDER BY price DESC
+LIMIT 10;
+
+
+4. Напишіть SQL команду, за допомогою якої можна знайти кількість продуктів (рядків), які знаходиться в цінових межах від 20 до 100, та перевірте правильність її виконання в MySQL Workbench.
+SELECT COUNT(*)
+FROM `goit_rdb_hw_03`.`products`
+WHERE 20 < price AND price < 100
+LIMIT 10;
+
+
+5. Напишіть SQL команду, за допомогою якої можна знайти кількість продуктів (рядків) та середню ціну (price) у кожного постачальника (supplier_id), та перевірте правильність її виконання в MySQL Workbench.
+SELECT COUNT(id) AS 'qty', AVG(price) AS 'mean_price', supplier_id
+FROM `goit_rdb_hw_03`.`products`goit_rdb_hw_02
+GROUP BY supplier_id
+ORDER BY mean_price DESC;
